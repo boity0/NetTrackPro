@@ -1,0 +1,3 @@
+<?php
+// Team model
+?>

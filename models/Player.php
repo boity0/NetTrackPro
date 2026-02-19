@@ -1,0 +1,3 @@
+<?php
+// Player model
+?>
