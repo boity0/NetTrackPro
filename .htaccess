@@ -1,0 +1,25 @@
+RewriteEngine On
+RewriteBase /NetTrackPro/
+
+# Redirect to login page if accessing root
+RewriteRule ^$ views/login.php [L]
+
+# Allow access to assets
+RewriteRule ^(assets|config|controllers|models|database)($|/) - [L]
+
+# Prevent directory listing
+Options -Indexes
+
+# Enable error reporting (disable in production)
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
